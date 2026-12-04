@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <assert.h>
 #include <stdint.h>
+#include <stdbool.h>
  
 #define BIT(n) (1u<<(n)) /* 生成第n位的掩码，1左移n位：只有第n位为1，其余为0 */
 #define LED_NUM 8 /* LED数量 */
@@ -44,5 +45,18 @@ int main (void)
     printf("翻转第3个LED后，寄存器的值为: ");
     print_bin(leds); /* 打印寄存器值 */
     printf("第3个LED是否打开: %s\n", led_check(leds, 3) ? "是" : "否"); /* 检查第3个LED是否打开 */
+    bool key0 = true; /* 定义一个布尔变量，表示按键状态，初始值为true */
+    if (key0) /* 如果按键按下 */
+    {
+        led_on(&leds, 0); /* 打开第0个LED */
+        printf("按键按下，打开第0个LED后，寄存器的值为: ");
+        print_bin(leds); /* 打印寄存器值 */
+    }
+    else /* 如果按键未按下 */
+    {
+        led_off(&leds, 0); /* 关闭第0个LED */
+        printf("按键未按下，关闭第0个LED后，寄存器的值为: ");
+        print_bin(leds); /* 打印寄存器值 */
+    }
     return 0;
 }

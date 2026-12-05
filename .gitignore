@@ -54,11 +54,24 @@ dkms.conf
 # debug information files
 *.dwo
 
+# ===== Keil MDK 忽略文件 =====
+*.dbg*
+*.axf
+*.elf
+*.hex
+*.bin
+*.o
+*.d
+*.crf
+*.lst
+*.map
+*.dep
+*.lnp
+*.htm
+*.build_log.htm
 *.uvguix.*
+*.uvoptx
+
+# ===== 编译输出文件夹 =====
 Objects/
 Listings/
-*.axf
-*.dep
-*.htm
-*.lnp
-*.build_log.htm

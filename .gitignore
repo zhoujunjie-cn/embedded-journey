@@ -53,3 +53,12 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+*.uvguix.*
+Objects/
+Listings/
+*.axf
+*.dep
+*.htm
+*.lnp
+*.build_log.htm

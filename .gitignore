@@ -69,6 +69,7 @@ dkms.conf
 *.lnp
 *.htm
 *.build_log.htm
+*.scvd
 *.uvguix.*
 *.uvoptx
 

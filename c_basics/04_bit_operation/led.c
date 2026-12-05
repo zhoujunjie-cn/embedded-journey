@@ -5,10 +5,11 @@
 #define BIT(n) (1u<<(n)) /* 生成第n位的掩码，1左移n位：只有第n位为1，其余为0 */
 #define LED_NUM 8 /* LED数量 */
 
-typedef struct {
-    int mask; /* 掩码 */
+typedef struct 
+{
+    uint8_t mask; /* 掩码 */
     bool depressed; /* 按键是否被按下 */
-} key_event_t; /* 定义按键事件结构体，包含掩码和按键状态 */
+}  key_event_t; /* 定义按键事件结构体，包含掩码和按键状态 */
 /* 以上结构体用于表示按键事件，包含按键的掩码和按下状态 */
 
 static inline void mask_set(uint8_t *reg, uint8_t mask){*reg|=mask;}          /* 将寄存器reg的值与掩码mask按位或运算，置位 */
@@ -56,7 +57,7 @@ int main (void)
     led_toggle(&leds, 3); /* 翻转第3个LED */
     printf("翻转第3个LED后，寄存器的值为: ");
     print_bin(leds); 
-    printf("第3个LED是否打开: %s\n", led_check(leds, 3) ? "是" : "否"); /* 检查第3个LED是否打开 */
+    printf("第3个LED是否打开: %s\n", led_check(leds, 3) ? "是" : "否"); /* 检查第3个LED是否打开，?表示条件运算符，:表示否则 */
 /* 以上代码演示了如何使用位操作来控制LED的状态，包括打开、关闭、翻转和检查状态。 */
 
     key_event_t events[3]; /* 定义一个按键事件数组 */

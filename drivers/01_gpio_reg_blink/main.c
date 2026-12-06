@@ -11,6 +11,11 @@ void main(void)
 }
 #endif
 
+void Delay(unsigned int count)
+{
+	for(;count!=0;count--);
+}
+
 int main(void)
 {
 	
@@ -46,6 +51,24 @@ int main(void)
 	GPIOF_ODR |= (1<<8);
 	/* PF8Êä³öµÍµçÆ½ */ 
 	GPIOF_ODR &=~ (1<<8);
+	
+	while(1)
+	{
+		GPIOF_ODR &=~ (1<<6);
+		Delay(0x0ffff0);
+		GPIOF_ODR |= (1<<6);
+		Delay(0x0ffff0);
+		
+		GPIOF_ODR &=~ (1<<7);
+		Delay(0x0ffff0);
+		GPIOF_ODR |= (1<<7);
+		Delay(0x0ffff0);
+		
+		GPIOF_ODR &=~ (1<<8);
+		Delay(0x0ffff0);
+		GPIOF_ODR |= (1<<8);
+		Delay(0x0ffff0);
+	}
 }
 
 

@@ -1,8 +1,28 @@
 #include "stm32f4xx.h"
 
+void Delay(unsigned int count) /* 延时函数 */
+{
+	for(;count!=0;count--); // 空循环
+}	
 int main(void)
 {
-
+	RCC_AHB1ENR = (1<<5);// 使能GPIOF的时钟
+	
+	/*GPIOF->MODER就是(*GPIOF).MODER,GPIO就是((GPIO_TypeDef*)GPIOF_BASE)
+	GPIOF->MODER就是(*((GPIO_TypeDef*)GPIOF_BASE)).MODER*/
+	GPIOF->MODER &=~(3<<(2*6)); // 清除GPIOF的第6个引脚的模式位
+	GPIOF->MODER |=(1<<(2*6)); // 设置GPIOF的第6个引脚为输出模式
+	GPIOF->OTYPER &=~(1<<6); // 设置GPIOF的第6个引脚为推挽输出
+	
+	GPIOF->ODR |=(1<<6); // 设置GPIOF的第6个引脚为高电平
+	
+	while(1)
+	{
+		GPIOF->ODR &=~(1<<6); // 设置GPIOF的第6个引脚为低电平
+		Delay(0x0fffff);
+		GPIOF->ODR |=(1<<6); // 设置GPIOF的第6个引脚为高电平
+		Delay(0x0fffff);
+	}
 }
 
 void SystemInit(void)

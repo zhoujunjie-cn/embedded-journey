@@ -1,5 +1,5 @@
 #include "stm32f4xx.h"
-#include "stm32f4xx_gpio.h"
+#include "stm32f4xx_gpio.h" /* 包含头文件，头文件中包含了寄存器映射相关代码和GPIO的函数声明 */
 
 void Delay(unsigned int count) /* 延时函数 */
 {

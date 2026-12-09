@@ -4,7 +4,7 @@
 #include "stm32f4xx.h"
 
 
-void GPIO_SstBits(GPIO_TypeDef * GPIOx , uint16_t GPIO_Pin);
+void GPIO_SetBits(GPIO_TypeDef * GPIOx , uint16_t GPIO_Pin); // 设置GPIO引脚为高电平
 
 	
 #endif //_STM32F4XX_GPIO_H 

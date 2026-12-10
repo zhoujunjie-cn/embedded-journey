@@ -23,7 +23,7 @@
 #define GPIO_Pin_All	((uint16_t)(0xffff))
 
 void GPIO_SetBits(GPIO_TypeDef * GPIOx , uint16_t GPIO_Pin); // 设置GPIO引脚为高电平
-void GPIO_ResetBits(GPIO_TypeDef * GPIOx,uint16_t GPIO_Pin);
+void GPIO_ResetBits(GPIO_TypeDef * GPIOx,uint16_t GPIO_Pin); // 设置GPIO引脚为低电平
 
 	
 #endif //_STM32F4XX_GPIO_H 

@@ -19,7 +19,8 @@ int main(void)
 	
 	while(1)
 	{
-		GPIOF->ODR &=~(1<<6); // 设置GPIOF的第6个引脚为低电平
+		//GPIOF->ODR &=~(1<<6); // 设置GPIOF的第6个引脚为低电平
+		GPIO_ResetBits(GPIOF,GPIO_Pin_6);
 		Delay(0x0fffff);
 		//GPIOF->ODR |=(1<<6); // 设置GPIOF的第6个引脚为高电平
 		GPIO_SetBits(GPIOF,GPIO_Pin_6);

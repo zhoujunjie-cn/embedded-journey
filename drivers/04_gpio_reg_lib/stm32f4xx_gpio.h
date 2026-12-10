@@ -3,6 +3,7 @@
 
 #include "stm32f4xx.h"
 
+/* GPIO引脚定义 */
 #define GPIO_Pin_0	((uint16_t)(1<<0))
 #define GPIO_Pin_1	((uint16_t)(1<<1))
 #define GPIO_Pin_2	((uint16_t)(1<<2))

@@ -13,6 +13,7 @@ int main(void)
 	GPIOF->MODER就是(*((GPIO_TypeDef*)GPIOF_BASE)).MODER*/
 	GPIOF->MODER &=~(3<<(2*6)); // 清除GPIOF的第6个引脚的模式位
 	GPIOF->MODER |=(1<<(2*6)); // 设置GPIOF的第6个引脚为输出模式
+	
 	GPIOF->OTYPER &=~(1<<6); // 设置GPIOF的第6个引脚为推挽输出
 	
 	GPIOF->ODR |=(1<<6); // 设置GPIOF的第6个引脚为高电平

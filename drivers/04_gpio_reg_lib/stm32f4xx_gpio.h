@@ -1,9 +1,9 @@
 #ifndef _STM32F4XX_GPIO_H
 #define _STM32F4XX_GPIO_H
 
-#include "stm32f4xx.h"
+#include "stm32f4xx.h" //头文件里定义了 `GPIO_TypeDef` 寄存器结构体、GPIO 端口基地址、RCC 寄存器等底层映射。GPIO 驱动依赖这些底层定义
 
-/* GPIO引脚定义 */
+/* GPIO引脚定义 引脚掩码宏 */
 #define GPIO_Pin_0	((uint16_t)(1<<0))
 #define GPIO_Pin_1	((uint16_t)(1<<1))
 #define GPIO_Pin_2	((uint16_t)(1<<2))
@@ -24,23 +24,26 @@
 
 typedef enum
 {
-	GPIO_Mode_IN = 0x00,
-	GPIO_Mode_OUT = 0x01,
-	GPIO_Mode_AF = 0x02,
-	GPIO_Mode_AN = 0x03
-}GPIOMode_TypeDef;
+	GPIO_Mode_IN  = 0x00, // 输入模式
+	GPIO_Mode_OUT = 0x01, // 输出模式
+	GPIO_Mode_AF  = 0x02, // 复用功能模式
+  GPIO_Mode_AN  = 0x03  // 模拟模式
+}GPIOMode_TypeDef;  // 用枚举类型定义 GPIO 的 4 种工作模式，数值和 MODER 寄存器的 2 位编码完全对应 
+
 
 // 定义GPIO的初始化结构体
 typedef struct
 {
-	uint32_t MODER; // 配置输入输出
+	uint32_t MODER; // 配置模式
 	uint32_t PUPDR; // 端口上拉下拉
 	uint32_t OTYPER; // 端口输出类型
 	uint32_t OSPEEDR; // 端口输出速度
 }GPIO_InitTypeDef;
 
+// 声明两个电平操作函数
 void GPIO_SetBits(GPIO_TypeDef * GPIOx , uint16_t GPIO_Pin); // 设置GPIO引脚为高电平
 void GPIO_ResetBits(GPIO_TypeDef * GPIOx,uint16_t GPIO_Pin); // 设置GPIO引脚为低电平
+// 参数 `GPIOx`：`GPIO_TypeDef` 结构体指针，传入 `GPIOA`/`GPIOF` 等端口基地址，实现一套函数兼容所有 GPIO 端口。
+// 参数 `GPIO_Pin`：引脚掩码，即上面定义的 `GPIO_Pin_x` 宏，指定要操作的引脚。
 
-	
 #endif //_STM32F4XX_GPIO_H 

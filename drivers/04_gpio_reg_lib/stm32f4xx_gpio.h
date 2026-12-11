@@ -22,6 +22,23 @@
 #define GPIO_Pin_15	((uint16_t)(1<<15))
 #define GPIO_Pin_All	((uint16_t)(0xffff))
 
+typedef enum
+{
+	GPIO_Mode_IN = 0x00,
+	GPIO_Mode_OUT = 0x01,
+	GPIO_Mode_AF = 0x02,
+	GPIO_Mode_AN = 0x03
+}GPIOMode_TypeDef;
+
+// 定义GPIO的初始化结构体
+typedef struct
+{
+	uint32_t MODER; // 配置输入输出
+	uint32_t PUPDR; // 端口上拉下拉
+	uint32_t OTYPER; // 端口输出类型
+	uint32_t OSPEEDR; // 端口输出速度
+}GPIO_InitTypeDef;
+
 void GPIO_SetBits(GPIO_TypeDef * GPIOx , uint16_t GPIO_Pin); // 设置GPIO引脚为高电平
 void GPIO_ResetBits(GPIO_TypeDef * GPIOx,uint16_t GPIO_Pin); // 设置GPIO引脚为低电平
 

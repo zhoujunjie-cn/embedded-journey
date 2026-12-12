@@ -1,9 +1,7 @@
 #include "stm32f4xx.h"
 
 #if 0
-
-#include<reg51..h>
-
+#include<reg51.h>
 void main(void)
 {
 	PA0 = 0XFE;
@@ -18,7 +16,6 @@ void Delay(unsigned int count)
 
 int main(void)
 {
-	
 	/* 打开GPIOF端口的时钟 */
 	RCC_AHB1ENR |= (1<<5);
 	
@@ -70,7 +67,6 @@ int main(void)
 		Delay(0x0ffff0);
 	}
 }
-
 
 void SystemInit(void)
 {

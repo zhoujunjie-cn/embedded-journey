@@ -9,8 +9,9 @@ int main(void)
 {
 	RCC_AHB1ENR = (1<<5);// 使能GPIOF的时钟
 	
-	/*GPIOF->MODER就是(*GPIOF).MODER,GPIO就是((GPIO_TypeDef*)GPIOF_BASE)
-	GPIOF->MODER就是(*((GPIO_TypeDef*)GPIOF_BASE)).MODER*/
+	/* GPIOF->MODER就是(*GPIOF).MODER,GPIO就是((GPIO_TypeDef*)GPIOF_BASE)
+	GPIOF->MODER就是(*((GPIO_TypeDef*)GPIOF_BASE)).MODER */
+	//GPIOF->MODER就是直接操作MODER寄存器
 	GPIOF->MODER &=~(3<<(2*6)); // 清除GPIOF的第6个引脚的模式位
 	GPIOF->MODER |=(1<<(2*6)); 	// 设置GPIOF的第6个引脚为输出模式
 	

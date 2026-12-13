@@ -12,18 +12,18 @@ int main(void)
 	/*GPIOF->MODER就是(*GPIOF).MODER,GPIO就是((GPIO_TypeDef*)GPIOF_BASE)
 	GPIOF->MODER就是(*((GPIO_TypeDef*)GPIOF_BASE)).MODER*/
 	GPIOF->MODER &=~(3<<(2*6)); // 清除GPIOF的第6个引脚的模式位
-	GPIOF->MODER |=(1<<(2*6)); // 设置GPIOF的第6个引脚为输出模式
+	GPIOF->MODER |=(1<<(2*6)); 	// 设置GPIOF的第6个引脚为输出模式
 	
-	GPIOF->OTYPER &=~(1<<6); // 设置GPIOF的第6个引脚为推挽输出
+	GPIOF->OTYPER &=~(1<<6); 	// 设置GPIOF的第6个引脚为推挽输出
 	
-	GPIOF->ODR |=(1<<6); // 设置GPIOF的第6个引脚为高电平
+	GPIOF->ODR |=(1<<6); 		// 设置GPIOF的第6个引脚为高电平
 	
 	while(1)
 	{
 		//GPIOF->ODR &=~(1<<6); // 设置GPIOF的第6个引脚为低电平
 		GPIO_ResetBits(GPIOF,GPIO_Pin_6);
 		Delay(0x0fffff);
-		//GPIOF->ODR |=(1<<6); // 设置GPIOF的第6个引脚为高电平
+		//GPIOF->ODR |=(1<<6);  // 设置GPIOF的第6个引脚为高电平
 		GPIO_SetBits(GPIOF,GPIO_Pin_6);
 		Delay(0x0fffff);
 	}

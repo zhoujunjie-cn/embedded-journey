@@ -30,13 +30,33 @@ typedef enum
 	GPIO_Mode_AN  = 0x03  // 模拟模式
 }GPIOMode_TypeDef;  // 用枚举类型定义 GPIO 的 4 种工作模式，数值和 MODER 寄存器的 2 位编码完全对应 
 
+typedef enum
+{
+	GPIO_PuPd_NOPULL = 0x00,
+	GPIO_PuPd_UP = 0x01,
+	GPIO_PuPd_DOWN = 0x02 
+}GPIOPuPd_TypeDef;
+typedef enum
+{
+	GPIO_OType_PP  = 0x00, // pushpull 推挽
+	GPIO_OType_OD = 0x01 // open 开漏 
+}GPIOOType_TypeDef;
+
+typedef enum
+{
+	GPIO_Speed_2MHz  = 0x00, 
+	GPIO_Speed_25MHz = 0x01, 
+	GPIO_Speed_50MHz  = 0x02, 
+	GPIO_Speed_100MHz  = 0x03
+}GPIOSpeed_TypeDef;
+
 // 定义GPIO的初始化结构体
 typedef struct
 {
 	GPIOMode_TypeDef MODER; // 配置模式(输入输出)
-	uint32_t PUPDR; // 端口上拉下拉
-	uint32_t OTYPER; // 端口输出类型(推挽开漏)
-	uint32_t OSPEEDR; // 端口输出速度
+	GPIOPuPd_TypeDef PUPDR; // 端口上拉下拉
+	GPIOOType_TypeDef OTYPER; // 端口输出类型(推挽开漏)
+	GPIOSpeed_TypeDef OSPEEDR; // 端口输出速度
 }GPIO_InitTypeDef;
 
 // 声明两个电平操作函数

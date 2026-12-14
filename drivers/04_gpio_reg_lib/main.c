@@ -17,10 +17,10 @@ int main(void)
 	
 	GPIO_InitTypeDef GPIO_InitStruct;
 	GPIO_InitStruct.GPIO_Pin	= GPIO_Pin_6;
-	GPIO_InitStruct.MODER			= GPIO_Mode_OUT;
-	GPIO_InitStruct.PUPDR			= GPIO_PuPd_UP;
-	GPIO_InitStruct.OTYPER		= GPIO_OType_PP;
-	GPIO_InitStruct.OSPEEDR		= GPIO_Speed_2MHz;
+	GPIO_InitStruct.GPIO_Mode			= GPIO_Mode_OUT;
+	GPIO_InitStruct.GPIO_PuPd			= GPIO_PuPd_UP;
+	GPIO_InitStruct.GPIO_OType		= GPIO_OType_PP;
+	GPIO_InitStruct.GPIO_Speed		= GPIO_Speed_2MHz;
 	
 	GPIOF->ODR |=(1<<6); 		// 设置GPIOF的第6个引脚为高电平
 	

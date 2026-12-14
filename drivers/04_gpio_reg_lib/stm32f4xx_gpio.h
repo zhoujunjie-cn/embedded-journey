@@ -54,10 +54,10 @@ typedef enum
 typedef struct
 {
 	uint16_t GPIO_Pin;
-	GPIOMode_TypeDef MODER; // 配置模式(输入输出)
-	GPIOPuPd_TypeDef PUPDR; // 端口上拉下拉
-	GPIOOType_TypeDef OTYPER; // 端口输出类型(推挽开漏)
-	GPIOSpeed_TypeDef OSPEEDR; // 端口输出速度
+	GPIOMode_TypeDef GPIO_Mode; // 配置模式(输入输出)
+	GPIOPuPd_TypeDef GPIO_PuPd; // 端口上拉下拉
+	GPIOOType_TypeDef GPIO_OType; // 端口输出类型(推挽开漏)
+	GPIOSpeed_TypeDef GPIO_Speed; // 端口输出速度
 }GPIO_InitTypeDef;
 
 // 声明两个电平操作函数

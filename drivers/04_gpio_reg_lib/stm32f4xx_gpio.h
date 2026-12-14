@@ -27,15 +27,15 @@ typedef enum
 	GPIO_Mode_IN  = 0x00, // 输入模式
 	GPIO_Mode_OUT = 0x01, // 输出模式
 	GPIO_Mode_AF  = 0x02, // 复用功能模式
-  	GPIO_Mode_AN  = 0x03  // 模拟模式
+	GPIO_Mode_AN  = 0x03  // 模拟模式
 }GPIOMode_TypeDef;  // 用枚举类型定义 GPIO 的 4 种工作模式，数值和 MODER 寄存器的 2 位编码完全对应 
 
 // 定义GPIO的初始化结构体
 typedef struct
 {
-	uint32_t MODER; // 配置模式
+	GPIOMode_TypeDef MODER; // 配置模式(输入输出)
 	uint32_t PUPDR; // 端口上拉下拉
-	uint32_t OTYPER; // 端口输出类型
+	uint32_t OTYPER; // 端口输出类型(推挽开漏)
 	uint32_t OSPEEDR; // 端口输出速度
 }GPIO_InitTypeDef;
 

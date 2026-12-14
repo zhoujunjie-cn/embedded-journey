@@ -53,6 +53,7 @@ typedef enum
 // 定义GPIO的初始化结构体
 typedef struct
 {
+	uint16_t GPIO_Pin;
 	GPIOMode_TypeDef MODER; // 配置模式(输入输出)
 	GPIOPuPd_TypeDef PUPDR; // 端口上拉下拉
 	GPIOOType_TypeDef OTYPER; // 端口输出类型(推挽开漏)

@@ -16,7 +16,7 @@ int main(void)
 	GPIOF->OTYPER &=~(1<<6); 	// 设置GPIOF的第6个引脚为推挽输出
 	
 	GPIO_InitTypeDef GPIO_InitStruct;
-	GPIO_InitStruct.GPIO_Pin	= GPIO_Pin_6;
+	GPIO_InitStruct.GPIO_Pin			= GPIO_Pin_6;
 	GPIO_InitStruct.GPIO_Mode			= GPIO_Mode_OUT;
 	GPIO_InitStruct.GPIO_PuPd			= GPIO_PuPd_UP;
 	GPIO_InitStruct.GPIO_OType		= GPIO_OType_PP;

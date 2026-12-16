@@ -21,7 +21,8 @@ int main(void)
 	GPIO_InitStruct.GPIO_PuPd			= GPIO_PuPd_UP;
 	GPIO_InitStruct.GPIO_OType		= GPIO_OType_PP;
 	GPIO_InitStruct.GPIO_Speed		= GPIO_Speed_2MHz;
-	
+	GPIO_Init(GPIOF, &GPIO_InitStruct);
+		
 	GPIOF->ODR |=(1<<6); 		// 设置GPIOF的第6个引脚为高电平
 	
 	while(1)

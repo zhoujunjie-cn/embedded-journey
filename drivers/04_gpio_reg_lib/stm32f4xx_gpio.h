@@ -65,5 +65,6 @@ void GPIO_SetBits(GPIO_TypeDef * GPIOx , uint16_t GPIO_Pin); // 设置GPIO引脚
 void GPIO_ResetBits(GPIO_TypeDef * GPIOx,uint16_t GPIO_Pin); // 设置GPIO引脚为低电平
 // 参数 `GPIOx`：`GPIO_TypeDef` 结构体指针，传入 `GPIOA`/`GPIOF` 等端口基地址，实现一套函数兼容所有 GPIO 端口。
 // 参数 `GPIO_Pin`：引脚掩码，即上面定义的 `GPIO_Pin_x` 宏，指定要操作的引脚。
+void GPIO_Init(GPIO_TypeDef* GPIOx, GPIO_InitTypeDef* GPIO_InitStruct);
 
 #endif //_STM32F4XX_GPIO_H 

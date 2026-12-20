@@ -2,6 +2,6 @@
 
 int main(void)
 {
-  //
+  // 存放代码
   while(1);
 }

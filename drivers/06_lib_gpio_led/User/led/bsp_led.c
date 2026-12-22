@@ -13,8 +13,6 @@ void LED_GPIO_Config(void)
 	GPIO_InitStruct.GPIO_OType = GPIO_OType_PP;
 	GPIO_InitStruct.GPIO_Speed = GPIO_Low_Speed;
 	GPIO_InitStruct.GPIO_PuPd = GPIO_PuPd_UP;
-
-
     // 调用GPIO初始化函数，把配置好的结构体的成员的参数写入寄存器
 	GPIO_Init(GPIOF, &GPIO_InitStruct);
 

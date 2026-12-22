@@ -76,3 +76,4 @@ dkms.conf
 # ===== 编译输出文件夹 =====
 Objects/
 Listings/
+output/

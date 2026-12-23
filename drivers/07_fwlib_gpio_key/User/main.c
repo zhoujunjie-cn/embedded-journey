@@ -15,12 +15,12 @@ int main(void)
 	
 	while(1)
 	{
-		if(KEY_SCan(GPIOA,GPIO_Pin_0) == KEY_ON)
+		if(KEY_SCan(KEY1_GPIO_PORT,KEY1_PIN) == KEY_ON)
 		{
 			LED1_TOGGLE;
 		}
 		
-		if(KEY_SCan(GPIOC,GPIO_Pin_13) == KEY_ON)
+		if(KEY_SCan(KEY2_GPIO_PORT,KEY2_PIN) == KEY_ON)
 		{
 			LED2_TOGGLE;
 		}
